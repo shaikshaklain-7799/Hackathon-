@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div
+    style="max-width: 600px; margin: 4rem auto; background: white; padding: 2.5rem; border-radius: 12px; box-shadow: var(--card-shadow);">
+    <h2 class="text-center" style="margin-bottom: 1rem;"><i class="fa-solid fa-heart-pulse"
+            style="color: var(--primary-color);"></i> New Health Reading</h2>
+    <p class="text-center" style="margin-bottom: 2rem; color: var(--text-light);">Enter your current vitals to get an
+        AI-powered blood pressure prediction.</p>
+
+    <form method="POST" action="{{ url_for('predict') }}">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div style="margin-bottom: 1rem;">
+                <label for="age" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Age</label>
+                <input type="number" id="age" name="age" required value="{{ session.get('age', '') }}"
+                    style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; background: #fafafa;">
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <label for="bmi" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">BMI</label>
+                <input type="number" id="bmi" name="bmi" step="0.1" required placeholder="e.g. 24.5"
+                    style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; background: #fafafa;">
+            </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label for="heart_rate" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Heart Rate
+                (BPM)</label>
+            <input type="number" id="heart_rate" name="heart_rate" required placeholder="e.g. 72"
+                style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; background: #fafafa;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Lifestyle Factors</label>
+            <div style="display: flex; gap: 1rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" name="smoker"> Smoker
+                </label>
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" name="exercise"> Regular Exercise
+                </label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary"
+            style="width: 100%; padding: 1rem; display: flex; align-items: center; justify-content: center; gap: 10px;">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Predict & Analyze
+        </button>
+    </form>
+</div>
+{% endblock %}

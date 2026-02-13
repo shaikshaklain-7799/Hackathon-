@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section text-center" style="padding: 4rem 0;">
+    <h1
+        style="font-size: 3.5rem; margin-bottom: 1rem; background: linear-gradient(to right, var(--primary-color), var(--accent-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        Predict. Prevent. Protect.
+    </h1>
+    <p style="font-size: 1.2rem; color: var(--text-light); max-width: 600px; margin: 0 auto 2rem;">
+        PulseGuard AI uses advanced machine learning to predict your blood pressure risks before they become a specific
+        problem. Take control of your cardiovascular health today.
+    </p>
+    <div style="display: flex; gap: 1rem; justify-content: center;">
+        {% if session.get('user_id') %}
+        <a href="{{ url_for('predict') }}" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">Start
+            Prediction</a>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline" style="padding: 1rem 2rem; font-size: 1.1rem;">View
+            Dashboard</a>
+        {% else %}
+        <a href="{{ url_for('register') }}" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">Get
+            Started Now</a>
+        <a href="{{ url_for('login') }}" class="btn btn-outline"
+            style="padding: 1rem 2rem; font-size: 1.1rem;">Login</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="features"
+    style="padding: 4rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+    <div class="card"
+        style="background: white; padding: 2rem; border-radius: 12px; box-shadow: var(--card-shadow); transition: transform 0.3s ease;">
+        <i class="fa-solid fa-brain" style="font-size: 2.5rem; color: var(--secondary-color); margin-bottom: 1rem;"></i>
+        <h3>AI-Powered Analysis</h3>
+        <p style="color: var(--text-light);">Our advanced algorithms analyze your vital signs to provide accurate blood
+            pressure predictions.</p>
+    </div>
+    <div class="card"
+        style="background: white; padding: 2rem; border-radius: 12px; box-shadow: var(--card-shadow); transition: transform 0.3s ease;">
+        <i class="fa-solid fa-chart-line"
+            style="font-size: 2.5rem; color: var(--success-color); margin-bottom: 1rem;"></i>
+        <h3>Trend Monitoring</h3>
+        <p style="color: var(--text-light);">Track your health over time with interactive charts and detailed historical
+            data.</p>
+    </div>
+    <div class="card"
+        style="background: white; padding: 2rem; border-radius: 12px; box-shadow: var(--card-shadow); transition: transform 0.3s ease;">
+        <i class="fa-solid fa-shield-heart"
+            style="font-size: 2.5rem; color: var(--danger-color); margin-bottom: 1rem;"></i>
+        <h3>Risk Alerts</h3>
+        <p style="color: var(--text-light);">Get instant notifications if your readings suggest potential health risks.
+        </p>
+    </div>
+</section>
+
+<section id="about"
+    style="background: white; padding: 4rem; border-radius: 20px; box-shadow: var(--card-shadow); margin-bottom: 4rem;">
+    <div style="display: flex; gap: 4rem; align-items: center; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 300px;">
+            <h2>Why PulseGuard AI?</h2>
+            <p style="margin-bottom: 1rem; color: var(--text-light);">
+                Hypertension is a silent killer. Traditional monitoring is reactive, but PulseGuard AI is proactive.
+                By combining lifestyle data with vital metrics, we can forecast potential spikes in blood pressure.
+            </p>
+            <ul style="list-style: none; color: var(--text-dark);">
+                <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check"
+                        style="color: var(--success-color); margin-right: 10px;"></i> Real-time Risk Assessment</li>
+                <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check"
+                        style="color: var(--success-color); margin-right: 10px;"></i> Personalized Health Tips</li>
+                <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check"
+                        style="color: var(--success-color); margin-right: 10px;"></i> Doctor-Friendly Reports</li>
+            </ul>
+        </div>
+        <div style="flex: 1; min-width: 300px; text-align: center;">
+            <div
+                style="background: linear-gradient(135deg, #e0f7fa 0%, #e1bee7 100%); padding: 3rem; border-radius: 50%; width: 300px; height: 300px; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+                <i class="fa-solid fa-user-doctor" style="font-size: 6rem; color: var(--primary-color);"></i>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
